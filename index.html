@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>LetFile · Making Tax Digital, done for both of you · MTD for landlords</title>
+<title>LetFile · Making Tax Digital for couples who own a rental together</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/favicon.svg">
 <meta name="description" content="Making Tax Digital is live for UK landlords. If you own property jointly, that's five HMRC filings a year, one each. LetFile files all of them, for both owners, for £49 a year." />
 
 <!-- ================= NOTE FOR THE BUILDER =================
-  • "LetFile" is a placeholder public brand (swap freely via find/replace).
+  • "LetFile" is the live public brand (Gojin Ltd); domain, HMRC recognition and Stripe all use it.
   • Email capture: set SIGNUP_ENDPOINT below to your Formspree / Netlify /
     own endpoint. Until then it stores signups in localStorage and shows
     success, so you can test the funnel immediately.
@@ -358,15 +358,15 @@
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow reveal d1"><span class="dot"></span>Making Tax Digital · live since 6 April 2026</span>
-      <h1 class="hero-h reveal d2">Now you file <em>five times</em> a year, not once.</h1>
-      <p class="hero-sub reveal d3">Making Tax Digital is here for landlords earning over £50,000. If you own a property <strong>jointly</strong>, that's five HMRC submissions a year, <em>each</em>. LetFile does all of them, for both of you, for £49 a year.</p>
+      <h1 class="hero-h reveal d2">Own a rental with your partner?<br><em>That's ten tax filings a year now.</em></h1>
+      <p class="hero-sub reveal d3">Making Tax Digital replaced the once-a-year tax return with four quarterly updates and a year-end declaration. Own the place jointly? HMRC treats the two of you as separate taxpayers, so it is all of that, twice. LetFile is built for exactly that: put the property in once, we split every figure by your share and file for both of you. <strong>£49 a year for the pair, not each.</strong></p>
       <div class="hero-cta reveal d4">
         <a href="https://app.letfile.co.uk" class="btn btn-primary btn-lg">Get started free →</a>
         <a href="#check" class="btn btn-ghost btn-lg">Check if you're affected</a>
       </div>
       <div class="fearchips reveal d5">
         <span class="chip"><svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A8472A" stroke-width="2.2"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>£200 penalty when you slip</span>
-        <span class="chip"><svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B97A28" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>5 deadlines a year</span>
+        <span class="chip"><svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#B97A28" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Ten filings between you</span>
         <span class="chip"><svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1F4D3A" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>HMRC won't give you the software</span>
       </div>
     </div>
@@ -397,22 +397,22 @@
   <div class="wrap">
     <p class="kicker">What actually changed</p>
     <h2 class="sec">The old once-a-year tax return is gone.</h2>
-    <p class="sec-lead">From 6 April 2026, HMRC requires digital records and quarterly reporting. It is not optional, HMRC does not provide the software, and the threshold keeps falling, so more landlords are pulled in every year.</p>
+    <p class="sec-lead">Since 6 April 2026, HMRC wants digital records and quarterly updates in place of the single annual return. It is not optional, HMRC does not give you the software to do it, and the income threshold drops every April, so more landlords get caught each year.</p>
     <div class="prob-grid">
       <div class="pcard">
         <div class="ic"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
         <h3>Five filings, not one</h3>
-        <p>Four quarterly updates plus a year-end final declaration, every tax year, for every person with qualifying income over the threshold.</p>
+        <p>Four quarterly updates and a year-end declaration, every tax year, from everyone whose income clears the threshold.</p>
       </div>
       <div class="pcard">
         <div class="ic"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
         <h3>£200 when you slip</h3>
-        <p>Late submissions earn penalty points. Hit four points and it's a £200 charge, then more. Five deadlines a year is five chances to forget.</p>
+        <p>Miss a deadline and you pick up a penalty point. Reach four and that is a £200 fine, with more after it. Five deadlines a year is five chances to forget.</p>
       </div>
       <div class="pcard">
         <div class="ic"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-        <h3>Twice the work, if you own together</h3>
-        <p>Jointly-owned property means two separate taxpayers, two sets of obligations, two final declarations. Most software pretends couples don't exist.</p>
+        <h3>Double it if you own together</h3>
+        <p>To HMRC, a jointly-owned property is two separate taxpayers: two sets of obligations, two year-end declarations, ten filings a year between you. Nearly every other tool carries on as if couples don't exist.</p>
       </div>
     </div>
   </div>
@@ -426,10 +426,10 @@
     <div class="wedge">
       <div>
         <ul class="check-list">
-          <li><span class="tick" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Automatic ownership splits.</b> Set 50/50, or any share, and every figure is apportioned correctly to each owner.</span></li>
-          <li><span class="tick" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Two correct submissions, one dataset.</b> No double entry, no spreadsheet gymnastics, no wondering whose half is whose.</span></li>
-          <li><span class="tick" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Mortgage interest handled properly.</b> The Section 24 finance-cost restriction is applied the way HMRC expects, not bolted on as an afterthought.</span></li>
-          <li><span class="tick" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Keep your spreadsheet if you like it.</b> Import what you already track. We don't make you learn accounting software.</span></li>
+          <li><span class="tick" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Any split you like.</b> 50/50, 60/40, whatever your declaration says. Every figure lands on the right person, down to the penny.</span></li>
+          <li><span class="tick" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Enter the figures once.</b> Put the rent and the costs in one time. We turn them into two correct returns, no keying it twice, no working out whose half is whose.</span></li>
+          <li><span class="tick" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Mortgage interest done right.</b> The Section 24 finance-cost rules are built in, so each of you gets the basic-rate credit the way HMRC expects.</span></li>
+          <li><span class="tick" aria-hidden="true"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Keep your spreadsheet.</b> Import what you already track. There is no accounting software to learn.</span></li>
         </ul>
       </div>
       <div class="split-card">
@@ -465,17 +465,17 @@
       <div class="step">
         <span class="num"></span>
         <h3>Connect to HMRC</h3>
-        <p>Sign in once with your Government Gateway login. LetFile reads your filing obligations and the exact dates they're due.</p>
+        <p>Each of you signs in once with your own Government Gateway. LetFile reads what you owe and the exact dates it falls due.</p>
       </div>
       <div class="step">
         <span class="num"></span>
         <h3>Add properties &amp; your split</h3>
-        <p>List each property, who owns what share, and drop in your income and expenses: type them in or import a spreadsheet.</p>
+        <p>List each property and who owns what share, then add the income and expenses. Type them in or import a spreadsheet.</p>
       </div>
       <div class="step">
         <span class="num"></span>
-        <h3>We file all five, on time</h3>
-        <p>Every quarterly update and the year-end final declaration, for each owner. We nudge you before each deadline and confirm when it's done.</p>
+        <h3>We file every one, on time</h3>
+        <p>Every quarterly update and the year-end declaration, for each of you. We remind you before a deadline and confirm once it is sent.</p>
       </div>
     </div>
   </div>
@@ -520,11 +520,11 @@
   <div class="wrap">
     <p class="kicker">Pricing</p>
     <h2 class="sec">One flat fee a year. Less than a single penalty.</h2>
-    <p class="sec-lead">No monthly subscription, no per-filing charges, no upsells. Pay once for the tax year and every submission is included.</p>
+    <p class="sec-lead">One payment covers the whole tax year and every filing in it. No monthly fee, nothing charged per submission, and it is free to set up.</p>
     <div class="price-grid">
       <div class="plan">
         <div class="pname">Single</div>
-        <div class="pdesc">One landlord, sole owner of your properties.</div>
+        <div class="pdesc">You own your places on your own.</div>
         <div class="amt">£29<small> /year</small></div>
         <div class="per">All 5 submissions included</div>
         <ul>
@@ -537,7 +537,7 @@
       </div>
       <div class="plan feature">
         <div class="pname">Couple</div>
-        <div class="pdesc">You own jointly. Both owners, fully handled.</div>
+        <div class="pdesc">Two of you on the deeds. Both handled, one price.</div>
         <div class="amt">£49<small> /year</small></div>
         <div class="per">For both of you, not each</div>
         <ul>
@@ -551,7 +551,7 @@
       </div>
       <div class="plan">
         <div class="pname">Portfolio</div>
-        <div class="pdesc">More properties, sole or joint ownership.</div>
+        <div class="pdesc">More properties, owned alone or together.</div>
         <div class="amt">£99<small> /year</small></div>
         <div class="per">For larger holdings</div>
         <ul>
@@ -571,7 +571,7 @@
 <section id="signup" class="band green">
   <div class="wrap signup">
     <h2>Start filing today.</h2>
-    <p class="lead">Create your account, connect to HMRC, and file your quarterly updates, all in one place. Free to set up; you only pay when you file.</p>
+    <p class="lead">Set up the property, add both your shares, and connect each of you to HMRC. Free to set up, you only pay when you file.</p>
 
     <div style="margin:4px 0 26px"><a href="https://app.letfile.co.uk" class="btn btn-primary btn-lg">Get started free →</a></div>
 
@@ -642,7 +642,7 @@
     </div>
     <div class="foot-guides" style="padding:14px 0;border-top:1px solid var(--line-soft);font-size:.9rem"><b>Guides:</b> <a href="/mtd-for-jointly-owned-property.html" style="color:var(--green)">MTD for jointly owned property</a> · <a href="/section-24-landlords-explained.html" style="color:var(--green)">Section 24 explained</a> · <a href="/mtd-income-tax-deadlines.html" style="color:var(--green)">MTD deadlines &amp; thresholds</a> · <a href="/mtd-checker.html" style="color:var(--green)">Am I affected? checker</a> · <a href="/for-accountants.html" style="color:var(--green)">For accountants</a></div>
     <div class="foot-legal">
-      <span>© 2026 LetFile (working name). All rights reserved.</span>
+      <span>© 2026 LetFile, a product of Gojin Ltd. All rights reserved.</span>
       <span><a href="mailto:security@letfile.co.uk">security@letfile.co.uk</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/accessibility.html">Accessibility</a> · <a href="/.well-known/security.txt">Security</a></span>
     </div>
   </div>
