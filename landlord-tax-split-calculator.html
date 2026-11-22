@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Landlord income split calculator: could Form 17 save you tax? | LetFile</title>
+<meta name="description" content="Free calculator for married landlord couples. See how much Income Tax you could save by splitting your rental profit via a Form 17 declaration instead of the default 50/50. Recognised by HMRC." />
+<link rel="canonical" href="https://letfile.co.uk/landlord-tax-split-calculator.html" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/favicon.svg">
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Could splitting your rental income save you tax? (Form 17)" />
+<meta property="og:description" content="Married landlord couples can be taxed on unequal ownership shares via Form 17. See what you could save." />
+<meta property="og:url" content="https://letfile.co.uk/landlord-tax-split-calculator.html" />
+<meta property="og:site_name" content="LetFile" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#F6F2E9;--paper-2:#EFE8D9;--ink:#17231C;--muted:#4C5A50;--green:#1F4D3A;--green-deep:#163A2C;--ochre:#B97A28;--ochre-ink:#8A5A12;--ochre-soft:#F1E2C4;--sage:#E1E9DA;--sage-line:#C9D6C2;--terra:#A8472A;--line:rgba(23,35,28,0.14);--line-soft:rgba(23,35,28,0.08);--shadow:0 1px 2px rgba(23,35,28,.06),0 12px 32px -12px rgba(23,35,28,.18);--shadow-lg:0 2px 4px rgba(23,35,28,.05),0 30px 60px -22px rgba(23,35,28,.30);--r:14px;--r-sm:10px;--font-display:'Fraunces',Georgia,serif;--font-body:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif;}
+  *{box-sizing:border-box;}html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
+  body{margin:0;font-family:var(--font-body);color:var(--ink);background:var(--paper);line-height:1.65;}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px;}
+  .narrow{max-width:720px;}
+  a{color:var(--green);text-underline-offset:2px;}
+  header.bar{border-bottom:1px solid var(--line-soft);background:rgba(246,242,233,.85);backdrop-filter:blur(8px);position:sticky;top:0;z-index:10;}
+  .bar-in{max-width:1140px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:var(--font-display);font-weight:600;font-size:1.3rem;color:var(--green);text-decoration:none;display:flex;align-items:center;gap:.4em;}
+  .logo .mark{width:16px;height:16px;border-radius:50%;background:var(--ochre);display:inline-block;}
+  .btn{display:inline-flex;align-items:center;gap:.5em;font-weight:600;font-size:.96rem;padding:.7em 1.2em;border-radius:var(--r-sm);border:1px solid transparent;text-decoration:none;cursor:pointer;transition:transform .12s ease;}
+  .btn:hover{transform:translateY(-1px);}.btn-primary{background:var(--green);color:#F6F2E9;box-shadow:var(--shadow);}
+  .btn-ghost{background:transparent;border-color:var(--line);color:var(--ink);}
+  .crumb{font-size:.85rem;color:var(--muted);padding:26px 0 0;}
+  h1{font-family:var(--font-display);font-weight:600;font-size:clamp(2rem,5vw,2.9rem);line-height:1.1;letter-spacing:-.01em;margin:.3em 0 .2em;}
+  .standfirst{font-size:1.2rem;color:var(--muted);margin:0 0 1.2em;}
+  h2{font-family:var(--font-display);font-weight:600;font-size:1.55rem;line-height:1.2;margin:1.8em 0 .4em;}
+  p,li{font-size:1.06rem;}main p{margin:.7em 0;}ul{padding-left:1.3em;}li{margin:.35em 0;}strong{font-weight:600;}
+  .disc{font-size:.84rem;color:var(--muted);font-style:italic;margin-top:1.6em;}
+  footer{border-top:1px solid var(--line-soft);margin-top:40px;padding:26px 0;color:var(--muted);font-size:.88rem;}footer a{color:var(--muted);}
+  .calc-wrap{display:grid;grid-template-columns:.92fr 1.08fr;gap:40px;align-items:start;margin:28px 0 8px;}
+  @media(max-width:880px){.calc-wrap{grid-template-columns:1fr;gap:26px;}}
+  .card{background:#FBF8F1;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-lg);padding:30px;}
+  .field{margin-bottom:20px;}.field label{display:block;font-weight:600;font-size:.98rem;margin-bottom:6px;}
+  .field .hint{font-size:.82rem;color:var(--muted);margin-bottom:10px;}
+  .money{position:relative;}.money .sign{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600;}
+  .money input{width:100%;font-family:var(--font-body);font-size:1.18rem;font-weight:600;padding:14px 14px 14px 30px;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--paper);color:var(--ink);transition:border-color .15s,box-shadow .15s;font-variant-numeric:tabular-nums;}
+  .money input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px var(--sage);}
+  .split .srow{display:flex;justify-content:space-between;font-weight:600;font-size:.95rem;margin-bottom:10px;}
+  .split .srow .you{color:var(--green);}.split .srow .them{color:var(--ochre-ink);}
+  .split input[type=range]{width:100%;accent-color:var(--green);height:6px;}
+  .split .shint{font-size:.82rem;color:var(--muted);margin-top:8px;}
+  .verdict{border-radius:var(--r);padding:28px;border:1px solid var(--line);background:var(--paper-2);display:flex;flex-direction:column;min-height:300px;}
+  .verdict.empty{align-items:center;justify-content:center;text-align:center;color:var(--muted);}
+  .verdict.empty .big{font-family:var(--font-display);font-size:1.3rem;color:var(--ink);margin-bottom:.3em;}
+  .save-box{background:var(--sage);border:1px solid var(--sage-line);border-radius:var(--r-sm);padding:18px 20px;margin-bottom:18px;}
+  .save-box .sv-lab{font-size:.9rem;color:var(--green-deep);margin-bottom:2px;}
+  .save-box .sv-amt{font-family:var(--font-display);font-size:2.2rem;font-weight:600;color:var(--green);line-height:1.1;font-variant-numeric:tabular-nums;}
+  .save-box.nil{background:var(--paper);border-color:var(--line);}
+  .save-box.nil .sv-amt{color:var(--ink);font-size:1.4rem;}
+  .sv-sub{color:var(--muted);font-size:.95rem;margin:12px 0 0;}
+  .rows{list-style:none;padding:0;margin:4px 0 0;}
+  .rows li{display:flex;justify-content:space-between;align-items:center;font-size:.95rem;padding:9px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;}
+  .rows li span:first-child{color:var(--muted);}.rows li b{font-weight:600;}
+  .rows li.best span:first-child{color:var(--green);font-weight:600;}
+  .v-cta{margin-top:20px;}
+  .disc-note{font-size:.78rem;color:var(--muted);margin-top:14px;}
+  .callout{background:var(--ochre-soft);border:1px solid #E2C690;border-radius:var(--r-sm);padding:16px 20px;margin:1.6em 0;font-size:.98rem;}
+  .callout strong{display:block;margin-bottom:4px;color:#7a4e10;}
+  .related{background:var(--paper-2);border:1px solid var(--line-soft);border-radius:var(--r-sm);padding:14px 20px;margin:1.6em 0;}.related strong{display:block;margin-bottom:4px;}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in"><a href="/" class="logo"><span class="mark"></span>LetFile</a><a href="https://app.letfile.co.uk" class="btn btn-ghost">Get started</a></div></header>
+<main><div class="wrap">
+  <div class="crumb"><a href="/">Home</a> / Landlord income split calculator</div>
+  <h1>Could splitting your rental income save you tax?</h1>
+  <p class="standfirst">If you're married or in a civil partnership and own a rental together, you're taxed
+  50/50 by default, even if one of you pays more tax than the other. A Form 17 declaration can change that.
+  See what a different split could be worth. No sign-up, nothing stored.</p>
+
+  <div class="calc-wrap">
+    <div class="card">
+      <div class="field">
+        <label for="profit">Annual rental profit</label>
+        <div class="hint">Rent minus allowable expenses, before mortgage interest (see the note below).</div>
+        <div class="money"><span class="sign">£</span><input id="profit" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label for="incomeA">Your other taxable income</label>
+        <div class="hint">Salary, pension, other profits, everything else taxable this year.</div>
+        <div class="money"><span class="sign">£</span><input id="incomeA" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label for="incomeB">Partner's other taxable income</label>
+        <div class="hint">Their salary, pension and other taxable income.</div>
+        <div class="money"><span class="sign">£</span><input id="incomeB" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div>
+      </div>
+      <div class="field split" style="margin-bottom:0">
+        <label for="split">Try a split</label>
+        <div class="srow"><span class="you">You <b id="pctA">50</b>%</span><span class="them">Partner <b id="pctB">50</b>%</span></div>
+        <input id="split" type="range" min="0" max="100" value="50" step="1" aria-label="Your share of the rental profit">
+        <div class="shint">Drag to try a split. Form 17 only works if you genuinely own it in those shares.</div>
+      </div>
+    </div>
+
+    <div class="verdict empty" id="verdict" role="status" aria-live="polite" aria-atomic="true">
+      <div><div class="big">Enter your figures</div><p style="margin:0">We'll compare the default 50/50 split with a better one, and show what you could save.</p></div>
+    </div>
+  </div>
+
+  <div class="narrow">
+  <h2>How the 50/50 rule works</h2>
+  <p>When a married couple or civil partners jointly own a property, HMRC taxes the rental income
+  <strong>50/50 by default</strong>, regardless of who actually owns what share. If one of you is a higher-rate
+  taxpayer and the other isn't, that default can cost you: half the profit is taxed at 40% when it could be
+  taxed at 20%.</p>
+  <p>A <strong>Form 17</strong> declaration lets you be taxed on your <strong>actual</strong> beneficial
+  ownership shares instead, for example 25/75, so more of the profit falls on the lower earner. The catch:
+  you must genuinely own the property in those unequal shares, normally backed by a declaration of trust. You
+  can't just pick a split on paper.</p>
+
+  <div class="callout">
+    <strong>Important conditions</strong>
+    Form 17 applies only to married couples and civil partners living together. Unmarried joint owners are
+    already taxed on their real shares and don't use it. The split you declare must match your true beneficial
+    ownership, and the election stays until your circumstances change. This is a real tax decision with
+    consequences, take advice before filing one.
+  </div>
+
+  <h2>What about my mortgage?</h2>
+  <p>Mortgage interest isn't entered above because, under <a href="/section-24-landlords-explained.html">Section
+  24</a>, it's no longer a deduction from profit, it's a 20% basic-rate tax credit. That credit is worth the
+  same to a basic-rate and a higher-rate payer, so it doesn't change the split decision the way the profit does.
+  Enter your profit before interest here, and read the Section 24 guide for how the credit works.</p>
+
+  <div class="related">
+    <strong>Already splitting with your partner?</strong>
+    LetFile files for both owners on whatever share you hold, 50/50 or a Form 17 split, and handles Section 24
+    automatically. See <a href="/mtd-for-jointly-owned-property.html">MTD for jointly owned property</a> or
+    count your filings with the <a href="/mtd-couples-calculator.html">couples calculator</a>.
+  </div>
+
+  <p class="disc">This calculator is a quick guide, not tax advice. It uses England, Wales and Northern Ireland
+  Income Tax bands for 2026/27 (personal allowance £12,570; 20% to £50,270; 40% to £125,140; 45% above) and
+  ignores the personal allowance taper above £100,000, the dividend and savings rules, and National Insurance.
+  Scotland has different bands. Form 17 is a formal election with conditions; confirm your position with a
+  qualified accountant before acting. LetFile is recognised by HMRC for MTD for Income Tax, and is independent
+  of HMRC.</p>
+  </div>
+</div></main>
+<footer><div class="wrap">
+  <p><a href="/">LetFile home</a> &middot; <a href="/mtd-for-jointly-owned-property.html">Jointly owned property</a> &middot; <a href="/mtd-couples-calculator.html">Couples filing calculator</a> &middot; <a href="/section-24-landlords-explained.html">Section 24</a> &middot; <a href="https://app.letfile.co.uk">Get started</a></p>
+  <p>LetFile files your Making Tax Digital updates directly to HMRC. A product of Gojin Ltd (company number 15323363). Recognised by HMRC for MTD for Income Tax.</p>
+</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const profitEl=$('profit'),incAEl=$('incomeA'),incBEl=$('incomeB'),splitEl=$('split'),verdictEl=$('verdict'),pctAEl=$('pctA'),pctBEl=$('pctB');
+const gbp=n=>'£'+Math.round(n).toLocaleString('en-GB');
+function num(el){let raw=el.value.replace(/[^0-9]/g,'');el.value=raw?Number(raw).toLocaleString('en-GB'):'';return raw?parseInt(raw,10):0;}
+function incomeTax(x){if(x<=0)return 0;const b=[[12570,0],[50270,0.20],[125140,0.40],[1e12,0.45]];let last=0,t=0;for(let i=0;i<b.length;i++){const cap=b[i][0],rate=b[i][1];if(x>last){t+=(Math.min(x,cap)-last)*rate;last=cap;}else break;}return t;}
+function taxOnShare(other,share){return incomeTax(other+share)-incomeTax(other);}
+function render(){
+  const a=parseInt(splitEl.value,10),b=100-a;pctAEl.textContent=a;pctBEl.textContent=b;
+  const profit=num(profitEl),incA=num(incAEl),incB=num(incBEl);
+  if(profit<=0){verdictEl.className='verdict empty';verdictEl.innerHTML='<div><div class="big">Enter your figures</div><p style="margin:0">We\'ll compare the default 50/50 split with a better one, and show what you could save.</p></div>';return;}
+  const totalTax=sA=>taxOnShare(incA,profit*sA/100)+taxOnShare(incB,profit*(100-sA)/100);
+  const tax5050=totalTax(50);
+  const taxChosen=totalTax(a);
+  // find the best split
+  let bestS=50,bestTax=tax5050;
+  for(let s=0;s<=100;s++){const t=totalTax(s);if(t<bestTax-0.5){bestTax=t;bestS=s;}}
+  const saveBest=Math.max(0,tax5050-bestTax);
+  const saveChosen=Math.max(0,tax5050-taxChosen);
+  const fmtSplit=s=>s+'% / '+(100-s)+'%';
+  let box;
+  if(saveBest<1){
+    box='<div class="save-box nil"><div class="sv-lab">Potential saving</div><div class="sv-amt">No tax saving here</div></div>'
+      +'<p class="sv-sub">On these figures you\'re both taxed at the same marginal rate on the rental profit, so moving it between you doesn\'t change the bill. A Form 17 split helps when one of you pays a higher rate than the other.</p>';
+  }else{
+    const who=bestS>50?'you':'your partner';
+    box='<div class="save-box"><div class="sv-lab">You could save up to</div><div class="sv-amt">'+gbp(saveBest)+' a year</div></div>'
+      +'<p class="sv-sub">By holding more of the rental profit in '+who+'\'s name (a '+fmtSplit(bestS)+' split), you move income from a higher tax rate to a lower one. Only possible if you genuinely own it in those shares.</p>';
+  }
+  const rows='<ul class="rows">'
+    +'<li><span>Default 50/50 split</span><b>'+gbp(tax5050)+' tax</b></li>'
+    +'<li><span>Your split ('+fmtSplit(a)+')</span><b>'+gbp(taxChosen)+(saveChosen>=1?' &middot; save '+gbp(saveChosen):'')+'</b></li>'
+    +'<li class="best"><span>Best split ('+fmtSplit(bestS)+')</span><b>'+gbp(bestTax)+(saveBest>=1?' &middot; save '+gbp(saveBest):'')+'</b></li>'
+    +'</ul>';
+  verdictEl.className='verdict';
+  verdictEl.innerHTML=box+rows
+    +'<div class="v-cta"><a href="https://app.letfile.co.uk" class="btn btn-primary">File on your split, for £49 a year &rarr;</a></div>'
+    +'<p class="disc-note">Tax on the rental profit only, 2026/27 England/Wales/NI bands. Form 17 needs genuine unequal ownership. Indicative only; not advice.</p>';
+}
+[profitEl,incAEl,incBEl].forEach(el=>el.addEventListener('input',render));
+splitEl.addEventListener('input',render);
+render();
+</script>
+</body>
+</html>

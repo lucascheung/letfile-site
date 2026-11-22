@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MTD for couples: how many tax filings will you and your partner have? | LetFile</title>
+<meta name="description" content="Free calculator for couples who own a rental together. Enter your combined rent and ownership split to see how many Making Tax Digital filings each of you faces, and from when. Recognised by HMRC." />
+<link rel="canonical" href="https://letfile.co.uk/mtd-couples-calculator.html" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/favicon.svg">
+<meta property="og:type" content="website" />
+<meta property="og:title" content="How many MTD tax filings will you and your partner have?" />
+<meta property="og:description" content="Own a rental together? Enter your rent and split to see how many Making Tax Digital filings each of you faces, and when." />
+<meta property="og:url" content="https://letfile.co.uk/mtd-couples-calculator.html" />
+<meta property="og:site_name" content="LetFile" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#F6F2E9;--paper-2:#EFE8D9;--ink:#17231C;--muted:#4C5A50;--green:#1F4D3A;--green-deep:#163A2C;--ochre:#B97A28;--ochre-ink:#8A5A12;--ochre-soft:#F1E2C4;--sage:#E1E9DA;--sage-line:#C9D6C2;--terra:#A8472A;--line:rgba(23,35,28,0.14);--line-soft:rgba(23,35,28,0.08);--shadow:0 1px 2px rgba(23,35,28,.06),0 12px 32px -12px rgba(23,35,28,.18);--shadow-lg:0 2px 4px rgba(23,35,28,.05),0 30px 60px -22px rgba(23,35,28,.30);--r:14px;--r-sm:10px;--font-display:'Fraunces',Georgia,serif;--font-body:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif;}
+  *{box-sizing:border-box;}html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
+  body{margin:0;font-family:var(--font-body);color:var(--ink);background:var(--paper);line-height:1.65;}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");}
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px;}
+  .narrow{max-width:720px;}
+  a{color:var(--green);text-underline-offset:2px;}
+  header.bar{border-bottom:1px solid var(--line-soft);background:rgba(246,242,233,.85);backdrop-filter:blur(8px);position:sticky;top:0;z-index:10;}
+  .bar-in{max-width:1140px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:var(--font-display);font-weight:600;font-size:1.3rem;color:var(--green);text-decoration:none;display:flex;align-items:center;gap:.4em;}
+  .logo .mark{width:16px;height:16px;border-radius:50%;background:var(--ochre);display:inline-block;}
+  .btn{display:inline-flex;align-items:center;gap:.5em;font-weight:600;font-size:.96rem;padding:.7em 1.2em;border-radius:var(--r-sm);border:1px solid transparent;text-decoration:none;cursor:pointer;transition:transform .12s ease;}
+  .btn:hover{transform:translateY(-1px);}.btn-primary{background:var(--green);color:#F6F2E9;box-shadow:var(--shadow);}
+  .btn-ghost{background:transparent;border-color:var(--line);color:var(--ink);}
+  .crumb{font-size:.85rem;color:var(--muted);padding:26px 0 0;}
+  h1{font-family:var(--font-display);font-weight:600;font-size:clamp(2rem,5vw,2.9rem);line-height:1.1;letter-spacing:-.01em;margin:.3em 0 .2em;}
+  .standfirst{font-size:1.2rem;color:var(--muted);margin:0 0 1.2em;}
+  h2{font-family:var(--font-display);font-weight:600;font-size:1.55rem;line-height:1.2;margin:1.8em 0 .4em;}
+  p,li{font-size:1.06rem;}main p{margin:.7em 0;}ul{padding-left:1.3em;}li{margin:.35em 0;}strong{font-weight:600;}
+  .disc{font-size:.84rem;color:var(--muted);font-style:italic;margin-top:1.6em;}
+  footer{border-top:1px solid var(--line-soft);margin-top:40px;padding:26px 0;color:var(--muted);font-size:.88rem;}footer a{color:var(--muted);}
+  .calc-wrap{display:grid;grid-template-columns:.92fr 1.08fr;gap:40px;align-items:start;margin:28px 0 8px;}
+  @media(max-width:880px){.calc-wrap{grid-template-columns:1fr;gap:26px;}}
+  .card{background:#FBF8F1;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-lg);padding:30px;}
+  .field{margin-bottom:20px;}.field label{display:block;font-weight:600;font-size:.98rem;margin-bottom:6px;}
+  .field .hint{font-size:.82rem;color:var(--muted);margin-bottom:10px;}
+  .money{position:relative;}.money .sign{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600;}
+  .money input{width:100%;font-family:var(--font-body);font-size:1.18rem;font-weight:600;padding:14px 14px 14px 30px;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--paper);color:var(--ink);transition:border-color .15s,box-shadow .15s;font-variant-numeric:tabular-nums;}
+  .money input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px var(--sage);}
+  .split .srow{display:flex;justify-content:space-between;font-weight:600;font-size:.95rem;margin-bottom:10px;}
+  .split .srow .you{color:var(--green);}.split .srow .them{color:var(--ochre-ink);}
+  .split input[type=range]{width:100%;accent-color:var(--green);height:6px;}
+  .split .shint{font-size:.82rem;color:var(--muted);margin-top:8px;}
+  .opt{margin-top:8px;border-top:1px dashed var(--sage-line);padding-top:16px;}
+  .opt>summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--green);list-style:none;}
+  .opt>summary::-webkit-details-marker{display:none;}
+  .opt>summary::before{content:"+ ";font-weight:700;}
+  .opt[open]>summary::before{content:"\2212 ";}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;}
+  @media(max-width:460px){.grid2{grid-template-columns:1fr;}}
+  .grid2 .field{margin-bottom:0;}
+  .grid2 .money input{font-size:1rem;padding:11px 11px 11px 26px;}
+  .verdict{border-radius:var(--r);padding:28px;border:1px solid var(--line);background:var(--paper-2);display:flex;flex-direction:column;min-height:300px;}
+  .verdict.empty{align-items:center;justify-content:center;text-align:center;color:var(--muted);}
+  .verdict.empty .big{font-family:var(--font-display);font-size:1.3rem;color:var(--ink);margin-bottom:.3em;}
+  .v-head{font-family:var(--font-display);font-size:1.5rem;line-height:1.15;margin:0 0 4px;}
+  .v-sub{color:var(--muted);font-size:.98rem;margin:0 0 18px;}
+  .ppl{display:flex;flex-direction:column;gap:10px;}
+  .person{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--paper);}
+  .person.in{border-color:#E2C690;background:var(--ochre-soft);}
+  .person .pn{font-weight:600;}.person .pi{font-size:.84rem;color:var(--muted);}
+  .person .pstat{text-align:right;}.person .pstat .pf{font-family:var(--font-display);font-size:1.15rem;font-weight:600;}
+  .person .pstat .pw{font-size:.8rem;color:var(--muted);}
+  .hh{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line);}
+  .hh span{color:var(--muted);font-size:.92rem;}.hh b{font-family:var(--font-display);font-size:1.9rem;font-weight:600;font-variant-numeric:tabular-nums;}
+  .v-deadlines{list-style:none;padding:0;margin:16px 0 0;border-top:1px solid var(--line);padding-top:14px;}
+  .v-deadlines .dl-cap{font-size:.82rem;color:var(--muted);margin-bottom:8px;}
+  .v-deadlines li{display:flex;justify-content:space-between;font-size:.9rem;padding:5px 0;font-variant-numeric:tabular-nums;}
+  .v-deadlines li span:first-child{color:var(--muted);}.v-deadlines li b{font-weight:600;}
+  .v-cta{margin-top:20px;}
+  .disc-note{font-size:.78rem;color:var(--muted);margin-top:14px;}
+  .related{background:var(--paper-2);border:1px solid var(--line-soft);border-radius:var(--r-sm);padding:14px 20px;margin:1.6em 0;}.related strong{display:block;margin-bottom:4px;}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in"><a href="/" class="logo"><span class="mark"></span>LetFile</a><a href="https://app.letfile.co.uk" class="btn btn-ghost">Get started</a></div></header>
+<main><div class="wrap">
+  <div class="crumb"><a href="/">Home</a> / MTD for couples calculator</div>
+  <h1>How many tax filings will you and your partner have?</h1>
+  <p class="standfirst">If you own a rental together, HMRC treats each of you as a separate taxpayer. Enter
+  your combined rent and your ownership split to see how many Making Tax Digital filings land on each of
+  you, and from when. No sign-up, nothing stored.</p>
+
+  <div class="calc-wrap">
+    <div class="card">
+      <div class="field">
+        <label for="rent">Combined annual rent</label>
+        <div class="hint">Total rent from the property you own together, gross, before expenses.</div>
+        <div class="money"><span class="sign">£</span><input id="rent" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div>
+      </div>
+      <div class="field split">
+        <label for="split">Ownership split</label>
+        <div class="srow"><span class="you">You <b id="pctA">50</b>%</span><span class="them">Your partner <b id="pctB">50</b>%</span></div>
+        <input id="split" type="range" min="0" max="100" value="50" step="1" aria-label="Your ownership share">
+        <div class="shint">Drag to set your share. For married couples the default split is 50/50 unless you have a Form 17 declaration.</div>
+      </div>
+      <details class="opt">
+        <summary>Add other income (optional)</summary>
+        <div class="grid2">
+          <div class="field">
+            <label for="otherA">Your other income</label>
+            <div class="hint">Other self-employment or property income, before expenses. Not salary.</div>
+            <div class="money"><span class="sign">£</span><input id="otherA" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div>
+          </div>
+          <div class="field">
+            <label for="otherB">Partner's other income</label>
+            <div class="hint">Their other self-employment or property income. Not salary.</div>
+            <div class="money"><span class="sign">£</span><input id="otherB" type="text" inputmode="numeric" placeholder="0" autocomplete="off"></div>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="verdict empty" id="verdict" role="status" aria-live="polite" aria-atomic="true">
+      <div><div class="big">Enter your rent</div><p style="margin:0">We'll show how many filings each of you faces, from which tax year, and the deadlines.</p></div>
+    </div>
+  </div>
+
+  <div class="narrow">
+  <h2>Why each of you files separately</h2>
+  <p>Making Tax Digital is assessed per person, on <strong>your share</strong> of the income. A jointly-owned
+  property is two taxpayers in HMRC's eyes, so each owner keeps digital records and sends four quarterly
+  updates plus a year-end final declaration, under their own Government Gateway. One property can mean
+  <strong>ten filings a year</strong> across the two of you.</p>
+  <p>You're brought in for a tax year once your qualifying income, your gross self-employment plus property
+  income combined, crosses the threshold for that year:</p>
+  <ul>
+    <li>over <strong>£50,000</strong>, you're in from <strong>6 April 2026</strong>;</li>
+    <li>over <strong>£30,000</strong>, from <strong>6 April 2027</strong>;</li>
+    <li>over <strong>£20,000</strong>, from <strong>6 April 2028</strong>.</li>
+  </ul>
+  <p>Because it's measured per person, the split matters. A couple with £60,000 of rent held 50/50 are each
+  measured on £30,000, not £60,000, so they come in a year later than a sole owner of the same property would.</p>
+
+  <div class="related">
+    <strong>This is exactly what LetFile is for.</strong>
+    You enter the property once, we apportion every figure by your share and file for both owners, so the ten
+    filings are one job, not two. See <a href="/mtd-for-jointly-owned-property.html">MTD for jointly owned
+    property</a> or work out a tax-saving split with the <a href="/landlord-tax-split-calculator.html">income
+    split calculator</a>.
+  </div>
+
+  <p class="disc">This calculator is a quick guide, not tax advice, based on the thresholds announced as of
+  November 2026. It covers income held jointly by two people. Qualifying income is gross, before expenses, and
+  excludes employment (PAYE) income. Always confirm your own position on
+  <a href="https://www.gov.uk/guidance/check-if-youre-eligible-for-making-tax-digital-for-income-tax">GOV.UK</a>
+  or with a qualified accountant. LetFile is recognised by HMRC for Making Tax Digital for Income Tax, and is
+  independent of HMRC.</p>
+  </div>
+</div></main>
+<footer><div class="wrap">
+  <p><a href="/">LetFile home</a> &middot; <a href="/mtd-for-jointly-owned-property.html">Jointly owned property</a> &middot; <a href="/landlord-tax-split-calculator.html">Income split calculator</a> &middot; <a href="/mtd-checker.html">Am I affected?</a> &middot; <a href="/section-24-landlords-explained.html">Section 24</a> &middot; <a href="https://app.letfile.co.uk">Get started</a></p>
+  <p>LetFile files your Making Tax Digital updates directly to HMRC. A product of Gojin Ltd (company number 15323363). Recognised by HMRC for MTD for Income Tax.</p>
+</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const rentEl=$('rent'),splitEl=$('split'),otherAEl=$('otherA'),otherBEl=$('otherB'),verdictEl=$('verdict'),pctAEl=$('pctA'),pctBEl=$('pctB');
+const gbp=n=>'£'+Math.round(n).toLocaleString('en-GB');
+function num(el){if(!el)return 0;let raw=el.value.replace(/[^0-9]/g,'');el.value=raw?Number(raw).toLocaleString('en-GB'):'';return raw?parseInt(raw,10):0;}
+function cohort(t){if(t>50000)return{year:'2026/27',startYr:2026,from:'6 April 2026',now:true};if(t>30000)return{year:'2027/28',startYr:2027,from:'6 April 2027',now:false};if(t>20000)return{year:'2028/29',startYr:2028,from:'6 April 2028',now:false};return null;}
+function deadlines(s){return[['Quarter 1 update','7 Aug '+s],['Quarter 2 update','7 Nov '+s],['Quarter 3 update','7 Feb '+(s+1)],['Quarter 4 update','7 May '+(s+1)],['Final declaration','31 Jan '+(s+2)]];}
+function personRow(name,qi,c){
+  const inCls=c?' in':'';
+  const stat=c?('<div class="pf">5 filings</div><div class="pw">from '+c.from+'</div>')
+               :('<div class="pf">0</div><div class="pw">under the threshold</div>');
+  return '<div class="person'+inCls+'"><div><div class="pn">'+name+'</div><div class="pi">'+gbp(qi)+' qualifying income</div></div><div class="pstat">'+stat+'</div></div>';
+}
+function render(){
+  const a=parseInt(splitEl.value,10),b=100-a;
+  pctAEl.textContent=a;pctBEl.textContent=b;
+  const rent=num(rentEl),oA=num(otherAEl),oB=num(otherBEl);
+  if(rent<=0&&oA<=0&&oB<=0){verdictEl.className='verdict empty';verdictEl.innerHTML='<div><div class="big">Enter your rent</div><p style="margin:0">We\'ll show how many filings each of you faces, from which tax year, and the deadlines.</p></div>';return;}
+  const qA=rent*a/100+oA,qB=rent*b/100+oB;
+  const cA=cohort(qA),cB=cohort(qB);
+  const nA=cA?5:0,nB=cB?5:0,total=nA+nB;
+  let head,sub;
+  if(total===10){head='Ten filings a year, between you.';sub='You\'re both brought into Making Tax Digital, so that\'s five filings each: four quarterly updates and a final declaration, apiece.';}
+  else if(total===5){const who=cA?'You':'Your partner';head='Five filings a year '+(cA?'for you.':'for your partner.');sub=who+' is brought in; the other of you is under the threshold for now. The split decides who\'s in.';}
+  else{head='Neither of you is brought in yet.';sub='On this split, each share is under the current £20,000 floor. The threshold falls every April, so it\'s worth knowing when it reaches you.';}
+  const rows=personRow('You',qA,cA)+personRow('Your partner',qB,cB);
+  // Deadlines for the soonest applicable tax year among those who are in.
+  let dlHtml='';
+  const starts=[cA,cB].filter(Boolean).map(c=>c.startYr);
+  if(starts.length){
+    const s=Math.min.apply(null,starts);
+    const items=deadlines(s).map(d=>'<li><span>'+d[0]+'</span><b>'+d[1]+'</b></li>').join('');
+    dlHtml='<ul class="v-deadlines"><div class="dl-cap">Deadlines for the '+(s+'/'+String(s+1).slice(2))+' year (each applies to every owner who\'s in):</div>'+items+'</ul>';
+  }
+  verdictEl.className='verdict';
+  verdictEl.innerHTML='<div class="v-head">'+head+'</div><p class="v-sub">'+sub+'</p>'
+    +'<div class="ppl">'+rows+'</div>'
+    +'<div class="hh"><span>Filings a year across your household</span><b>'+total+'</b></div>'
+    +dlHtml
+    +'<div class="v-cta"><a href="https://app.letfile.co.uk" class="btn btn-primary">File both, for £49 a year &rarr;</a></div>'
+    +'<p class="disc-note">Measured on each person\'s share of qualifying income, before expenses. Indicative only; check GOV.UK.</p>';
+}
+[rentEl,otherAEl,otherBEl].forEach(el=>el.addEventListener('input',render));
+splitEl.addEventListener('input',render);
+render();
+</script>
+</body>
+</html>
