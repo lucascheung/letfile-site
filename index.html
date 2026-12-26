@@ -9,9 +9,9 @@
 
 <!-- ================= NOTE FOR THE BUILDER =================
   • "LetFile" is the live public brand (Gojin Ltd); domain, HMRC recognition and Stripe all use it.
-  • Email capture: set SIGNUP_ENDPOINT below to your Formspree / Netlify /
-    own endpoint. Until then it stores signups in localStorage and shows
-    success, so you can test the funnel immediately.
+  • Email capture: posts to https://app.letfile.co.uk/subscribe (Firestore
+    "subscribers" collection, welcome email, one-click unsubscribe). The consent
+    wording under the form must match CONSENT_TEXT in src/marketing/subscribers.ts.
   • LIVE as of 2 Nov 2026 (production HMRC). Recognised by HMRC and listed on the
     GOV.UK software page (productId 3704) from Nov 2026, so "Recognised by HMRC" is
     now used in copy. Always say "recognised", never "approved" (HMRC's instruction).
@@ -305,6 +305,11 @@
   form.cap .btn-primary{background:#E6B566;color:var(--green-deep);}
   form.cap .btn-primary:hover{background:#F0C77E;}
   .cap-note{font-size:.84rem;color:#9DB3A2;margin-top:14px;}
+  .cap-note a{color:#BFD0C2;text-decoration:underline;}
+  .cap-err{font-size:.9rem;color:#E6B566;margin:12px 0 0;min-height:0;}
+  .cap-err:empty{display:none;}
+  form.cap .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+  form.cap .btn-primary[disabled]{opacity:.7;cursor:wait;}
   .cap-success{display:none;background:rgba(255,255,255,.08);border:1px solid rgba(230,181,102,.4);border-radius:var(--r);padding:24px;color:#EAF0E6;}
   .cap-success.show{display:block;animation:pop .4s ease;}
   @keyframes pop{from{opacity:0;transform:scale(.96);}to{opacity:1;transform:scale(1);}}
@@ -576,11 +581,14 @@
     <div style="margin:4px 0 26px"><a href="https://app.letfile.co.uk" class="btn btn-primary btn-lg">Get started free →</a></div>
 
     <p class="lead" style="font-size:1.02rem;opacity:.92;margin-bottom:12px">Not ready today? Leave your email and we'll keep you posted.</p>
-    <form class="cap" id="capForm" novalidate>
-      <input type="email" id="email" placeholder="you@example.com" aria-label="Email address" aria-describedby="capNote" required>
-      <button type="submit" class="btn btn-primary">Keep me posted →</button>
+    <form class="cap" id="capForm" action="https://app.letfile.co.uk/subscribe" method="post" novalidate>
+      <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" aria-label="Email address" aria-describedby="capNote capErr" required>
+      <input type="hidden" name="source" value="homepage">
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button type="submit" class="btn btn-primary" id="capBtn">Keep me posted →</button>
     </form>
-    <p class="cap-note" id="capNote" role="status" aria-live="polite">No spam, just the occasional LetFile update.</p>
+    <p class="cap-err" id="capErr" role="alert"></p>
+    <p class="cap-note" id="capNote">Making Tax Digital deadline reminders and the occasional LetFile update. Unsubscribe any time. <a href="/privacy.html">Privacy notice</a>.</p>
 
     <div class="cap-success" id="capSuccess">
       <strong style="font-family:var(--font-display);font-size:1.2rem;">Thanks, you're on the list ✓</strong>
@@ -651,47 +659,49 @@
 <script>
 /* =================================================================
    EMAIL CAPTURE
-   Set SIGNUP_ENDPOINT to your Formspree / Netlify / own URL.
-   While empty, signups are stored in localStorage and success shows,
-   so the funnel is testable immediately. Swap the one line to go live.
+   Posts to the LetFile app (/subscribe), which stores the signup with
+   the consent wording and time, and sends a welcome email with an
+   unsubscribe link. Without JS the form posts there directly.
    ================================================================= */
-const SIGNUP_ENDPOINT = ""; // e.g. "https://formspree.io/f/xxxxxxx"
+const SIGNUP_ENDPOINT = "https://app.letfile.co.uk/subscribe";
 
 const capForm = document.getElementById('capForm');
 const capSuccess = document.getElementById('capSuccess');
 const capNote = document.getElementById('capNote');
+const capErr = document.getElementById('capErr');
+const capBtn = document.getElementById('capBtn');
 
 capForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const emailEl = document.getElementById('email');
   const email = emailEl.value.trim();
+  capErr.textContent = "";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     emailEl.setAttribute('aria-invalid', 'true');
     emailEl.focus();
-    capNote.textContent = "Please enter a valid email address.";
-    capNote.style.color = "#E6B566";
+    capErr.textContent = "Please enter a valid email address.";
     return;
   }
   emailEl.removeAttribute('aria-invalid');
-  // record locally always (so you never lose a signup during testing)
+  const data = new URLSearchParams(new FormData(capForm));
+  data.set('email', email);
+  data.set('format', 'json');
+  capBtn.disabled = true;
+  const label = capBtn.textContent;
+  capBtn.textContent = "Adding you…";
+  let serverMsg = "";
   try {
-    const list = JSON.parse(localStorage.getItem('letfile_signups') || '[]');
-    list.push({ email, at: new Date().toISOString() });
-    localStorage.setItem('letfile_signups', JSON.stringify(list));
-  } catch (_) {}
-
-  if (SIGNUP_ENDPOINT) {
-    try {
-      await fetch(SIGNUP_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ email, source: 'landing' })
-      });
-    } catch (_) { /* still show success; email is saved locally */ }
+    const r = await fetch(SIGNUP_ENDPOINT, { method: 'POST', body: data });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ok) { serverMsg = typeof j.error === 'string' ? j.error : ""; throw new Error("signup failed"); }
+    capForm.style.display = 'none';
+    capNote.style.display = 'none';
+    capSuccess.classList.add('show');
+  } catch (_) {
+    capErr.textContent = serverMsg || "Sorry, that didn't go through. Please try again, or email hello@letfile.co.uk.";
+    capBtn.disabled = false;
+    capBtn.textContent = label;
   }
-  capForm.style.display = 'none';
-  capNote.style.display = 'none';
-  capSuccess.classList.add('show');
 });
 
 /* =================================================================

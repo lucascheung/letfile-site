@@ -48,6 +48,7 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:
 <li><strong>Tax data you enter:</strong> property income and expenses, ownership shares, your <strong>National Insurance number</strong> and tax references. This is sensitive financial data and we treat it accordingly.</li>
 <li><strong>HMRC authorisation:</strong> OAuth access and refresh tokens that let us file on your behalf. We never see or store your Government Gateway password.</li>
 <li><strong>Fraud-prevention data:</strong> device identifiers, IP address, browser and connection metadata. HMRC legally requires us to send this with each submission (the fraud-prevention headers, SI 2019/360).</li>
+<li><strong>Mailing list:</strong> if you sign up on our website, your email address, the page you signed up on, and the time and wording of your consent.</li>
 <li><strong>Usage data:</strong> basic server logs for security and reliability.</li>
 </ul>
 
@@ -58,6 +59,7 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:
 <tr><td>Act on your behalf with HMRC</td><td>Your authorisation via OAuth</td></tr>
 <tr><td>Send fraud-prevention header data to HMRC</td><td>Legal obligation (SI 2019/360)</td></tr>
 <tr><td>Deadline reminders and service emails</td><td>Contract and legitimate interests</td></tr>
+<tr><td>Mailing list (MTD deadline reminders and LetFile updates, if you sign up on our website)</td><td>Your consent, which you can withdraw at any time with the unsubscribe link in every email</td></tr>
 <tr><td>Security, fraud prevention, troubleshooting</td><td>Legitimate interests</td></tr>
 </table>
 
@@ -67,7 +69,8 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:
 <tr><th>Provider</th><th>Role</th><th>Location</th></tr>
 <tr><td>Google Cloud (Cloud Run)</td><td>Application compute</td><td>europe-west1 (Belgium, EU)</td></tr>
 <tr><td>Google Cloud (Firestore)</td><td>Database (your records, tokens)</td><td>europe-west2 (London, UK)</td></tr>
-<tr><td>Resend</td><td>Transactional / reminder email</td><td>EU/US (email delivery)</td></tr>
+<tr><td>Resend</td><td>Transactional, reminder and mailing-list email</td><td>EU/US (email delivery)</td></tr>
+<tr><td>Google Workspace</td><td>Our email inbox (when you write to us)</td><td>Google data centres (global)</td></tr>
 <tr><td>Cloudflare</td><td>DNS and network</td><td>Global edge</td></tr>
 <tr><td>HMRC</td><td>Recipient of your submissions</td><td>UK</td></tr>
 </table>
@@ -79,6 +82,7 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:
 <ul>
 <li><strong>Tax records:</strong> kept while your account is active and for at least the statutory record-keeping period (broadly 5 years and 10 months after the relevant tax year) to support compliance, then deleted.</li>
 <li><strong>OAuth tokens:</strong> kept until you withdraw authorisation or close your account, then deleted.</li>
+<li><strong>Mailing list:</strong> kept until you unsubscribe. After that we keep your email address with a note that you unsubscribed, so we never email you again. Ask us at <a href="mailto:privacy@letfile.co.uk">privacy@letfile.co.uk</a> and we'll delete it entirely.</li>
 </ul>
 
 <h2>6. Security</h2>
