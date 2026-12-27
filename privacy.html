@@ -49,6 +49,7 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:
 <li><strong>HMRC authorisation:</strong> OAuth access and refresh tokens that let us file on your behalf. We never see or store your Government Gateway password.</li>
 <li><strong>Fraud-prevention data:</strong> device identifiers, IP address, browser and connection metadata. HMRC legally requires us to send this with each submission (the fraud-prevention headers, SI 2019/360).</li>
 <li><strong>Mailing list:</strong> if you sign up on our website, your email address, the page you signed up on, and the time and wording of your consent.</li>
+<li><strong>How you found us:</strong> if you arrive through one of our adverts or tagged links, the campaign tags in that link (for example "google / cpc / mtd-test"), saved with your new account or mailing-list signup.</li>
 <li><strong>Usage data:</strong> basic server logs for security and reliability.</li>
 </ul>
 
@@ -60,6 +61,7 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:
 <tr><td>Send fraud-prevention header data to HMRC</td><td>Legal obligation (SI 2019/360)</td></tr>
 <tr><td>Deadline reminders and service emails</td><td>Contract and legitimate interests</td></tr>
 <tr><td>Mailing list (MTD deadline reminders and LetFile updates, if you sign up on our website)</td><td>Your consent, which you can withdraw at any time with the unsubscribe link in every email</td></tr>
+<tr><td>Knowing which adverts and links bring sign-ups, so we spend sensibly on marketing</td><td>Legitimate interests</td></tr>
 <tr><td>Security, fraud prevention, troubleshooting</td><td>Legitimate interests</td></tr>
 </table>
 
@@ -95,11 +97,12 @@ a:focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:
 <p>We do not make solely automated decisions with legal or similarly significant effects. Tax estimates are indicative; you review and confirm every submission.</p>
 
 <h2>9. Cookies and analytics</h2>
-<p>Our public website uses <strong>Cloudflare Web Analytics</strong> to count visits and page views. It is privacy-first: it sets no cookies, does not fingerprint your device, does not track you across other websites, and collects no personal data, so we do not show a cookie banner for it. The LetFile application itself uses one strictly necessary cookie to keep you signed in; it is not used for advertising or tracking.</p>
+<p>Our public website uses <strong>Cloudflare Web Analytics</strong> to count visits and page views. It is privacy-first: it sets no cookies, does not fingerprint your device, does not track you across other websites, and collects no personal data, so we do not show a cookie banner for it. When you arrive from one of our adverts, its campaign tags travel to the app inside the link itself, not in a cookie or browser storage. The LetFile application itself uses one strictly necessary cookie to keep you signed in; it is not used for advertising or tracking.</p>
 
 <p class="note">LetFile is software, not tax advice, and is not affiliated with HMRC. You remain responsible for your own return. See our <a href="/terms.html">Terms of Service</a>.</p>
 </main>
 <footer><a href="/">← Back to LetFile</a> · <a href="/terms.html">Terms</a> · <a href="/.well-known/security.txt">Security</a></footer>
+<script src="utm.js" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bf7d713123cc46689fae0b9bdac907b3"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
